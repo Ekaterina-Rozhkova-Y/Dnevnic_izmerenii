@@ -11,8 +11,18 @@
 #define LINE_MAX_LEN 4096   /* максимальная длина строки файла */
 
 /* --- Загрузка и освобождение --- */
-int  load_measurements(const char* filename,
+
+/*
+ * load_measurements — загружает дневник из текстового файла.
+ * Подробное описание — перед реализацией в diary.c.
+ */
+int load_measurements(const char* filename,
     double*** measurements, int** counts, int* days);
+
+/*
+ * free_diary — освобождает всю память дневника.
+ * Подробное описание — перед реализацией в diary.c.
+ */
 void free_diary(double** measurements, int* counts, int days);
 
 /* --- Просмотр и анализ --- */
@@ -31,8 +41,19 @@ void find_days_above_avg(double** measurements, const int* counts,
 double calculate_day_average(const double* values, int count);
 double calculate_total_average(double** measurements, const int* counts, int days);
 
-/* --- Дополнительная возможность 5.2: добавление измерения --- */
+/* --- Дополнительная возможность 5.2 --- */
+
+/*
+ * add_measurement — добавляет значение в конец указанного дня.
+ * Подробное описание — перед реализацией в diary.c.
+ */
 int add_measurement(double** measurements, int* counts,
     int days, int day, double value);
+
+/*
+ * remove_day — удаляет указанный день из дневника.
+ * Подробное описание — перед реализацией в diary.c.
+ */
+int remove_day(double** measurements, int* counts, int* days, int day);
 
 #endif
